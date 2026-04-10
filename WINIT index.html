@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WinitGames — Nigeria's Trusted Online Raffle Platform | Win Cash, Phones & More</title>
+<meta name="description" content="Join thousands of Nigerians winning big on WinitGames. Buy raffle tickets from ₦500. Live draws every week. Secure payments via Paystack. CAC registered.">
+<meta property="og:title" content="WinitGames — Nigeria's Trusted Online Raffle Platform">
+<meta property="og:description" content="Win cash, phones, cars and more. Live draws every Friday. Starting from ₦500.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple: #4F28C8;
+    --purple-deep: #341A8A;
+    --purple-light: #7B55E0;
+    --gold: #F5A623;
+    --gold-light: #FFD166;
+    --green: #22C55E;
+    --red: #EF4444;
+    --bg: #09080F;
+    --bg2: #110F1E;
+    --bg3: #1A1730;
+    --surface: #1E1B30;
+    --surface2: #2A2545;
+    --text: #F0EEF8;
+    --text-muted: #9B97B8;
+    --border: rgba(255,255,255,0.08);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1,h2,h3,h4,h5 {
+    font-family: 'Syne', sans-serif;
+    line-height: 1.15;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  .container {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(9,8,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    max-width: 1160px;
+    margin: 0 auto;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-mark {
+    width: 38px;
+    height: 38px;
+    background: linear-gradient(135deg, var(--purple), var(--purple-light));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .logo-text {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    color: #fff;
+  }
+
+  .logo-text span { color: var(--gold); }
+
+  nav { display: flex; align-items: center; gap: 8px; }
+
+  nav a {
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: all 0.2s;
+  }
+
+  nav a:hover { color: var(--text); background: var(--surface); }
+
+  .nav-cta {
+    background: var(--gold) !important;
+    color: #000 !important;
+    font-weight: 700 !important;
+    padding: 10px 20px !important;
+  }
+
+  .nav-cta:hover { background: var(--gold-light) !important; }
+
+  .mobile-cta {
+    display: none;
+    background: var(--gold);
+    color: #000;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    padding: 140px 20px 100px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(79,40,200,0.45) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 80%, rgba(245,166,35,0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(79,40,200,0.2);
+    border: 1px solid rgba(79,40,200,0.4);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--purple-light);
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 7px; height: 7px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.4); }
+  }
+
+  .hero h1 {
+    font-size: clamp(38px, 7vw, 72px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    max-width: 780px;
+    margin: 0 auto 20px;
+    animation: fadeUp 0.6s 0.1s ease both;
+    color: #fff;
+  }
+
+  .hero h1 .accent { color: var(--gold); }
+
+  .hero-sub {
+    font-size: clamp(16px, 2vw, 20px);
+    color: var(--text-muted);
+    max-width: 560px;
+    margin: 0 auto 36px;
+    animation: fadeUp 0.6s 0.2s ease both;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold);
+    color: #000;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 16px 32px;
+    border-radius: 100px;
+    transition: all 0.25s;
+    font-family: 'Syne', sans-serif;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(245,166,35,0.35);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 15px;
+    padding: 16px 24px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    transition: all 0.25s;
+    cursor: pointer;
+  }
+
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.2); color: var(--text); }
+
+  .hero-trust {
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--text-muted);
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+
+  .hero-trust span { color: var(--green); margin-right: 6px; }
+
+  /* ===== TRUST BAR ===== */
+  .trust-bar {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 20px;
+    overflow: hidden;
+  }
+
+  .trust-scroll {
+    display: flex;
+    gap: 0;
+    animation: scroll-left 25s linear infinite;
+    width: max-content;
+  }
+
+  .trust-scroll:hover { animation-play-state: paused; }
+
+  @keyframes scroll-left {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 40px;
+    white-space: nowrap;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  .trust-item svg { color: var(--green); flex-shrink: 0; }
+  .trust-item strong { color: var(--text); }
+
+  /* ===== SECTION COMMON ===== */
+  section { padding: 80px 20px; }
+
+  .section-label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 17px;
+    color: var(--text-muted);
+    max-width: 560px;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* ===== HOW IT WORKS ===== */
+  .how-it-works { background: var(--bg2); }
+
+  .how-header { text-align: center; margin-bottom: 64px; }
+  .how-header .section-sub { margin: 0 auto; }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    position: relative;
+  }
+
+  .steps-grid::before {
+    content: '';
+    position: absolute;
+    top: 42px;
+    left: calc(16.66% + 20px);
+    right: calc(16.66% + 20px);
+    height: 2px;
+    background: linear-gradient(90deg, var(--purple), var(--gold));
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .step-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    position: relative;
+    transition: all 0.3s;
+  }
+
+  .step-card:hover {
+    border-color: rgba(79,40,200,0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(79,40,200,0.2);
+  }
+
+  .step-num {
+    width: 52px;
+    height: 52px;
+    background: linear-gradient(135deg, var(--purple), var(--purple-light));
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: #fff;
+    margin-bottom: 20px;
+  }
+
+  .step-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+
+  .step-card p { color: var(--text-muted); font-size: 15px; line-height: 1.7; }
+
+  /* ===== PRIZES ===== */
+  .prizes-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .prizes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .prize-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+
+  .prize-card:hover {
+    border-color: rgba(245,166,35,0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+
+  .prize-card-img {
+    height: 200px;
+    background: var(--bg3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 72px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .prize-card-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.5));
+  }
+
+  .badge-hot {
+    position: absolute;
+    top: 14px; right: 14px;
+    background: var(--red);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 100px;
+    z-index: 1;
+  }
+
+  .badge-popular {
+    position: absolute;
+    top: 14px; right: 14px;
+    background: var(--purple);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 100px;
+    z-index: 1;
+  }
+
+  .prize-card-body { padding: 20px; }
+
+  .prize-card-body h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+
+  .prize-value {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+
+  .prize-value strong { color: var(--gold); }
+
+  .prize-progress-wrap {
+    margin-bottom: 16px;
+  }
+
+  .prize-progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .prize-progress {
+    height: 6px;
+    background: var(--bg3);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .prize-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--purple), var(--gold));
+    border-radius: 100px;
+    transition: width 1s ease;
+  }
+
+  .prize-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .prize-price {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  .prize-price small {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-muted);
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .btn-ticket {
+    background: var(--gold);
+    color: #000;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 10px 20px;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Syne', sans-serif;
+  }
+
+  .btn-ticket:hover {
+    background: var(--gold-light);
+    transform: scale(1.04);
+  }
+
+  .prize-draw-date {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+
+  /* ===== COUNTDOWN ===== */
+  .urgency-strip {
+    background: linear-gradient(135deg, var(--purple-deep), var(--purple));
+    padding: 40px 20px;
+    text-align: center;
+  }
+
+  .urgency-strip h2 {
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 24px;
+  }
+
+  .countdown-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .countdown-unit {
+    text-align: center;
+  }
+
+  .countdown-num {
+    background: rgba(255,255,255,0.15);
+    border-radius: 12px;
+    width: 72px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: #fff;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+
+  .countdown-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-top: 6px;
+    font-weight: 500;
+  }
+
+  .countdown-sep {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-top: -16px;
+  }
+
+  /* ===== WHY TRUST ===== */
+  .why-trust { background: var(--bg2); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 48px;
+  }
+
+  .why-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    display: flex;
+    gap: 18px;
+    transition: all 0.3s;
+  }
+
+  .why-card:hover {
+    border-color: rgba(79,40,200,0.3);
+    box-shadow: 0 10px 40px rgba(79,40,200,0.15);
+  }
+
+  .why-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .why-card-body h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .why-card-body p { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+
+  /* ===== WINNERS ===== */
+  .winners-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 48px;
+  }
+
+  .winner-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: all 0.3s;
+  }
+
+  .winner-card:hover { border-color: rgba(34,197,94,0.3); }
+
+  .winner-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    border: 2px solid var(--green);
+  }
+
+  .winner-info h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 2px;
+  }
+
+  .winner-info p {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .winner-prize {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(34,197,94,0.12);
+    border: 1px solid rgba(34,197,94,0.25);
+    border-radius: 100px;
+    padding: 4px 10px;
+    font-size: 12px;
+    color: var(--green);
+    font-weight: 600;
+    margin-top: 6px;
+  }
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonials { background: var(--bg); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 48px;
+  }
+
+  .testimonial-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    position: relative;
+  }
+
+  .testimonial-card::before {
+    content: '"';
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    font-family: 'Syne', sans-serif;
+    font-size: 60px;
+    font-weight: 800;
+    color: var(--purple-light);
+    opacity: 0.3;
+    line-height: 1;
+  }
+
+  .stars {
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+  }
+
+  .testimonial-card p {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.75;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .author-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    background: var(--bg3);
+  }
+
+  .author-info strong { font-size: 14px; color: #fff; display: block; }
+  .author-info span { font-size: 12px; color: var(--text-muted); }
+
+  /* ===== FAQ ===== */
+  .faq { background: var(--bg2); }
+
+  .faq-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 48px;
+  }
+
+  .faq-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .faq-item:hover { border-color: rgba(79,40,200,0.3); }
+
+  .faq-item.open { border-color: rgba(79,40,200,0.4); }
+
+  .faq-q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .faq-q h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .faq-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--surface2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+    color: var(--purple-light);
+    transition: transform 0.3s;
+  }
+
+  .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--purple); color: #fff; }
+
+  .faq-a {
+    display: none;
+    margin-top: 14px;
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.75;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .faq-item.open .faq-a { display: block; }
+
+  /* ===== FINAL CTA ===== */
+  .final-cta {
+    padding: 100px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .final-cta-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 80% at 50% 50%, rgba(79,40,200,0.3) 0%, transparent 70%);
+  }
+
+  .final-cta-content { position: relative; z-index: 1; }
+
+  .final-cta h2 {
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #fff;
+    max-width: 700px;
+    margin: 0 auto 16px;
+  }
+
+  .final-cta p {
+    font-size: 18px;
+    color: var(--text-muted);
+    margin-bottom: 36px;
+    font-weight: 300;
+  }
+
+  .final-cta-note {
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 60px 20px 40px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 48px;
+  }
+
+  .footer-brand p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin: 14px 0 20px;
+    max-width: 280px;
+  }
+
+  .footer-socials {
+    display: flex;
+    gap: 10px;
+  }
+
+  .social-btn {
+    width: 36px; height: 36px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .social-btn:hover { background: var(--surface2); border-color: rgba(255,255,255,0.15); }
+
+  .footer-col h5 {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+
+  .footer-col a {
+    display: block;
+    font-size: 14px;
+    color: var(--text-muted);
+    padding: 5px 0;
+    transition: color 0.2s;
+  }
+
+  .footer-col a:hover { color: var(--text); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: gap;
+    gap: 16px;
+  }
+
+  .footer-bottom p { font-size: 13px; color: var(--text-muted); }
+
+  .footer-badges {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  .badge svg { color: var(--green); }
+
+  /* ===== STICKY MOBILE CTA ===== */
+  .sticky-mobile-cta {
+    display: none;
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    padding: 12px 16px;
+    background: rgba(9,8,15,0.95);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border);
+    z-index: 99;
+  }
+
+  .sticky-mobile-cta a {
+    display: block;
+    background: var(--gold);
+    color: #000;
+    font-weight: 700;
+    text-align: center;
+    padding: 14px;
+    border-radius: 12px;
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    nav { display: none; }
+    .mobile-cta { display: block; }
+    .steps-grid { grid-template-columns: 1fr; }
+    .steps-grid::before { display: none; }
+    .why-grid { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .faq-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .sticky-mobile-cta { display: block; }
+    body { padding-bottom: 80px; }
+    .prizes-header { flex-direction: column; align-items: flex-start; }
+  }
+
+  @media (max-width: 600px) {
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; }
+    .hero { padding-top: 110px; }
+  }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(8px);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 36px;
+    max-width: 460px;
+    width: 100%;
+    position: relative;
+    animation: fadeUp 0.3s ease;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: var(--surface2);
+    border: none;
+    border-radius: 50%;
+    width: 32px; height: 32px;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal h3 { font-size: 24px; font-weight: 800; margin-bottom: 8px; }
+  .modal p { color: var(--text-muted); font-size: 14px; margin-bottom: 24px; }
+
+  .form-group { margin-bottom: 14px; }
+
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .form-group input, .form-group select {
+    width: 100%;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 15px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+
+  .form-group input:focus, .form-group select:focus {
+    border-color: var(--purple-light);
+  }
+
+  .form-group select option { background: var(--bg3); }
+
+  .qty-selector {
+    display: flex;
+    gap: 8px;
+  }
+
+  .qty-btn {
+    flex: 1;
+    padding: 10px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .qty-btn.active {
+    background: var(--purple);
+    border-color: var(--purple);
+    color: #fff;
+  }
+
+  .modal .btn-primary { width: 100%; justify-content: center; border-radius: 12px; margin-top: 8px; }
+
+  .modal-trust {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    justify-content: center;
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .modal-trust span { color: var(--green); }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-mark">W</div>
+      <div class="logo-text">Winit<span>Games</span></div>
+    </div>
+    <nav>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#prizes">Prizes</a>
+      <a href="#winners">Winners</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+      <a href="#" class="nav-cta" onclick="openModal(); return false;">Play Now — ₦500</a>
+    </nav>
+    <a href="#" class="mobile-cta" onclick="openModal(); return false;">Play Now</a>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-badge">🟢 Draw closes this Friday — 3,247 tickets sold</div>
+  <h1>Your next big win starts<br>with <span class="accent">one ticket.</span></h1>
+  <p class="hero-sub">Join thousands of Nigerians already playing — prizes up to ₦5,000,000 are drawn live every week. Starting from just ₦500.</p>
+  <div class="hero-actions">
+    <a href="#" class="btn-primary" onclick="openModal(); return false;">
+      🎟 Play Now — From ₦500
+    </a>
+    <a href="#how-it-works" class="btn-ghost">See how it works →</a>
+  </div>
+  <p class="hero-trust"><span>🔒</span> Secure payment via Paystack &nbsp;•&nbsp; Draw results livestreamed every Friday</p>
+</section>
+
+<!-- ===== TRUST BAR ===== -->
+<div class="trust-bar">
+  <div class="trust-scroll" id="trustScroll">
+    <!-- Items duplicated for infinite scroll -->
+    <div class="trust-item"><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><strong>5,200+</strong> Verified Winners</div>
+    <div class="trust-item"><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Paystack-Secured Payments</div>
+    <div class="trust-item"><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Live Draws on YouTube</div>
+    <div class="trust-item"><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Nigerian-Owned Business</div>
+    <div class="trust-item"><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Registered with CAC</div>
+    <div class="trust-item"><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>SSL Secured Platform</div>
+    <!-- Duplicate -->
+    <div class="trust-item"><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><strong>5,200+</strong> Verified Winners</div>
+    <div class="trust-item"><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Paystack-Secured Payments</div>
+    <div class="trust-item"><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Live Draws on YouTube</div>
+    <div class="trust-item"><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Nigerian-Owned Business</div>
+    <div class="trust-item"><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Registered with CAC</div>
+    <div class="trust-item"><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>SSL Secured Platform</div>
+  </div>
+</div>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="how-it-works" id="how-it-works">
+  <div class="container">
+    <div class="how-header">
+      <span class="section-label">Simple. Fair. Exciting.</span>
+      <h2 class="section-title">Playing WinitGames is as<br>simple as 1, 2, 3.</h2>
+      <p class="section-sub">No complicated steps, no hidden rules — just a fair and exciting way to win big prizes every week.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card fade-up">
+        <div class="step-num">1</div>
+        <h3>Pick your prize</h3>
+        <p>Browse all our active draws. Whether it's cash, a phone, a car, or a laptop — choose what excites you most.</p>
+      </div>
+      <div class="step-card fade-up" style="transition-delay:0.1s">
+        <div class="step-num">2</div>
+        <h3>Buy your ticket</h3>
+        <p>Select how many tickets you want and pay securely via Paystack, bank transfer, or USSD. You'll get a unique ticket number by email and SMS immediately.</p>
+      </div>
+      <div class="step-card fade-up" style="transition-delay:0.2s">
+        <div class="step-num">3</div>
+        <h3>Watch the draw</h3>
+        <p>Every draw is conducted live on YouTube and Instagram. Your ticket number is verified on screen. Winners are contacted within 24 hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COUNTDOWN ===== -->
+<div class="urgency-strip">
+  <div class="container">
+    <h2>⚡ Next draw closes in...</h2>
+    <div class="countdown-wrap">
+      <div class="countdown-unit">
+        <div class="countdown-num" id="cd-days">03</div>
+        <div class="countdown-label">Days</div>
+      </div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-unit">
+        <div class="countdown-num" id="cd-hours">14</div>
+        <div class="countdown-label">Hours</div>
+      </div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-unit">
+        <div class="countdown-num" id="cd-mins">22</div>
+        <div class="countdown-label">Mins</div>
+      </div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-unit">
+        <div class="countdown-num" id="cd-secs">07</div>
+        <div class="countdown-label">Secs</div>
+      </div>
+    </div>
+    <div style="margin-top:28px">
+      <a href="#" class="btn-primary" onclick="openModal(); return false;">🎟 Grab Your Tickets Now</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PRIZES ===== -->
+<section id="prizes">
+  <div class="container">
+    <div class="prizes-header">
+      <div>
+        <span class="section-label">This Week's Prizes</span>
+        <h2 class="section-title">Don't miss your chance</h2>
+      </div>
+      <a href="#" class="btn-ghost" onclick="openModal(); return false;">View all draws →</a>
+    </div>
+    <div class="prizes-grid">
+
+      <div class="prize-card fade-up">
+        <div class="prize-card-img" style="background: linear-gradient(135deg, #1a1a3e, #2d1b69);">
+          <span>💰</span>
+          <span class="badge-hot">🔥 Hot</span>
+        </div>
+        <div class="prize-card-body">
+          <h3>₦1,000,000 Cash Prize</h3>
+          <div class="prize-value">Market value: <strong>₦1,000,000</strong></div>
+          <div class="prize-draw-date">📅 Draw: Friday, 18 April 2025 — 7:00 PM</div>
+          <div class="prize-progress-wrap">
+            <div class="prize-progress-label">
+              <span>1,847 tickets sold</span>
+              <span style="color: var(--red)">653 remaining</span>
+            </div>
+            <div class="prize-progress">
+              <div class="prize-progress-fill" style="width: 73%"></div>
+            </div>
+          </div>
+          <div class="prize-footer">
+            <div class="prize-price">₦1,000 <small>/ ticket</small></div>
+            <button class="btn-ticket" onclick="openModal()">Get Tickets</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="prize-card fade-up" style="transition-delay:0.1s">
+        <div class="prize-card-img" style="background: linear-gradient(135deg, #0f1e2d, #1a3a52);">
+          <span>📱</span>
+          <span class="badge-popular">⭐ Popular</span>
+        </div>
+        <div class="prize-card-body">
+          <h3>iPhone 16 Pro Max</h3>
+          <div class="prize-value">Market value: <strong>₦1,200,000</strong></div>
+          <div class="prize-draw-date">📅 Draw: Friday, 18 April 2025 — 7:00 PM</div>
+          <div class="prize-progress-wrap">
+            <div class="prize-progress-label">
+              <span>2,104 tickets sold</span>
+              <span style="color: var(--red)">396 remaining</span>
+            </div>
+            <div class="prize-progress">
+              <div class="prize-progress-fill" style="width: 84%"></div>
+            </div>
+          </div>
+          <div class="prize-footer">
+            <div class="prize-price">₦500 <small>/ ticket</small></div>
+            <button class="btn-ticket" onclick="openModal()">Get Tickets</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="prize-card fade-up" style="transition-delay:0.2s">
+        <div class="prize-card-img" style="background: linear-gradient(135deg, #1e1505, #3d2a0a);">
+          <span>🚗</span>
+        </div>
+        <div class="prize-card-body">
+          <h3>Toyota Camry 2024</h3>
+          <div class="prize-value">Market value: <strong>₦22,000,000</strong></div>
+          <div class="prize-draw-date">📅 Draw: Friday, 25 April 2025 — 7:00 PM</div>
+          <div class="prize-progress-wrap">
+            <div class="prize-progress-label">
+              <span>8,213 tickets sold</span>
+              <span>11,787 remaining</span>
+            </div>
+            <div class="prize-progress">
+              <div class="prize-progress-fill" style="width: 41%"></div>
+            </div>
+          </div>
+          <div class="prize-footer">
+            <div class="prize-price">₦2,000 <small>/ ticket</small></div>
+            <button class="btn-ticket" onclick="openModal()">Get Tickets</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="prize-card fade-up" style="transition-delay:0.3s">
+        <div class="prize-card-img" style="background: linear-gradient(135deg, #0d1f0d, #1a3d1a);">
+          <span>💻</span>
+        </div>
+        <div class="prize-card-body">
+          <h3>MacBook Pro M4</h3>
+          <div class="prize-value">Market value: <strong>₦2,500,000</strong></div>
+          <div class="prize-draw-date">📅 Draw: Friday, 25 April 2025 — 7:00 PM</div>
+          <div class="prize-progress-wrap">
+            <div class="prize-progress-label">
+              <span>934 tickets sold</span>
+              <span>1,066 remaining</span>
+            </div>
+            <div class="prize-progress">
+              <div class="prize-progress-fill" style="width: 47%"></div>
+            </div>
+          </div>
+          <div class="prize-footer">
+            <div class="prize-price">₦1,500 <small>/ ticket</small></div>
+            <button class="btn-ticket" onclick="openModal()">Get Tickets</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY TRUST ===== -->
+<section class="why-trust">
+  <div class="container">
+    <span class="section-label">Why Choose Us</span>
+    <h2 class="section-title">We built WinitGames to be<br>the platform we wished existed.</h2>
+    <div class="why-grid">
+      <div class="why-card fade-up">
+        <div class="why-icon" style="background: rgba(79,40,200,0.15);">🏛️</div>
+        <div class="why-card-body">
+          <h3>Registered & Legal</h3>
+          <p>WinitGames is a registered Nigerian business (CAC No. XXXXXXX). We operate in full compliance with Nigerian law and all relevant regulations.</p>
+        </div>
+      </div>
+      <div class="why-card fade-up" style="transition-delay:0.1s">
+        <div class="why-icon" style="background: rgba(239,68,68,0.15);">🔴</div>
+        <div class="why-card-body">
+          <h3>Live & Transparent Draws</h3>
+          <p>Every single draw is conducted live on YouTube. No hidden rooms. No private draws. You can watch the entire process happen in real time.</p>
+        </div>
+      </div>
+      <div class="why-card fade-up" style="transition-delay:0.2s">
+        <div class="why-icon" style="background: rgba(34,197,94,0.15);">🔒</div>
+        <div class="why-card-body">
+          <h3>Secure Payments via Paystack</h3>
+          <p>We use Paystack — Nigeria's most trusted payment processor. Your card details never touch our servers. Bank transfer and USSD also available.</p>
+        </div>
+      </div>
+      <div class="why-card fade-up" style="transition-delay:0.3s">
+        <div class="why-icon" style="background: rgba(245,166,35,0.15);">🏆</div>
+        <div class="why-card-body">
+          <h3>Real People, Real Prizes</h3>
+          <p>We physically deliver every prize to our winners and document everything. Watch real winner reactions on our Winners page and social media.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WINNERS ===== -->
+<section id="winners">
+  <div class="container">
+    <span class="section-label">Real Winners. Real Proof.</span>
+    <h2 class="section-title">These are real people. Just like you.</h2>
+    <p class="section-sub">Every name here is a real WinitGames player who took a chance and won.</p>
+    <div class="winners-grid">
+      <div class="winner-card fade-up">
+        <div class="winner-avatar" style="background: rgba(79,40,200,0.2);">👩🏾</div>
+        <div class="winner-info">
+          <h4>Adaeze C.</h4>
+          <p>Port Harcourt • Draw #047</p>
+          <div class="winner-prize">🏆 ₦500,000 Cash</div>
+        </div>
+      </div>
+      <div class="winner-card fade-up" style="transition-delay:0.05s">
+        <div class="winner-avatar" style="background: rgba(245,166,35,0.2);">👨🏿</div>
+        <div class="winner-info">
+          <h4>Babatunde K.</h4>
+          <p>Lagos Island • Draw #051</p>
+          <div class="winner-prize">📱 Samsung S25 Ultra</div>
+        </div>
+      </div>
+      <div class="winner-card fade-up" style="transition-delay:0.1s">
+        <div class="winner-avatar" style="background: rgba(34,197,94,0.2);">👩🏽</div>
+        <div class="winner-info">
+          <h4>Zainab M.</h4>
+          <p>Kano • Draw #053</p>
+          <div class="winner-prize">📱 iPhone 16 Pro</div>
+        </div>
+      </div>
+      <div class="winner-card fade-up" style="transition-delay:0.15s">
+        <div class="winner-avatar" style="background: rgba(239,68,68,0.2);">👨🏾</div>
+        <div class="winner-info">
+          <h4>Chukwuemeka O.</h4>
+          <p>Enugu • Draw #055</p>
+          <div class="winner-prize">💰 ₦1,000,000 Cash</div>
+        </div>
+      </div>
+      <div class="winner-card fade-up" style="transition-delay:0.2s">
+        <div class="winner-avatar" style="background: rgba(79,40,200,0.2);">👩🏿</div>
+        <div class="winner-info">
+          <h4>Fatimah A.</h4>
+          <p>Abuja • Draw #058</p>
+          <div class="winner-prize">💻 MacBook Air M3</div>
+        </div>
+      </div>
+      <div class="winner-card fade-up" style="transition-delay:0.25s">
+        <div class="winner-avatar" style="background: rgba(245,166,35,0.2);">👨🏽</div>
+        <div class="winner-info">
+          <h4>Tunde B.</h4>
+          <p>Ibadan • Draw #061</p>
+          <div class="winner-prize">🚗 Toyota Camry 2023</div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top: 40px;">
+      <p style="color: var(--text-muted); margin-bottom: 20px; font-style: italic;">You could be next. Every week is a new chance.</p>
+      <a href="#" class="btn-primary" onclick="openModal(); return false;">🎟 Join This Week's Draw</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials">
+  <div class="container">
+    <span class="section-label">What Winners Say</span>
+    <h2 class="section-title">Don't take our word for it.</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p>"I was skeptical at first, but a friend won and I saw it with my own eyes. Now I play every week. The draw is completely transparent."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">👩🏾</div>
+          <div class="author-info">
+            <strong>Adaeze C.</strong>
+            <span>Port Harcourt</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-up" style="transition-delay:0.1s">
+        <div class="stars">★★★★★</div>
+        <p>"The process is so smooth. I paid, got my ticket number instantly, and watched the draw live on YouTube. Very legit. Paystack made it easy."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">👨🏿</div>
+          <div class="author-info">
+            <strong>Babatunde K.</strong>
+            <span>Lagos</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-up" style="transition-delay:0.2s">
+        <div class="stars">★★★★★</div>
+        <p>"I won a Samsung S25 on my second draw. I nearly fainted when they called my number! The delivery was fast and the team was so professional."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">👩🏽</div>
+          <div class="author-info">
+            <strong>Zainab M.</strong>
+            <span>Kano</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div style="text-align:center; margin-bottom:0">
+      <span class="section-label">Got Questions?</span>
+      <h2 class="section-title">Frequently asked questions</h2>
+    </div>
+    <div class="faq-grid" style="margin-top:48px">
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          <h4>Is WinitGames legit?</h4>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-a">Yes. We're a CAC-registered Nigerian company. Every draw is livestreamed on YouTube, every winner is publicly announced, and every prize is physically delivered. You can verify our registration with the CAC directly.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          <h4>How do I know the draw is fair?</h4>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-a">Our draws use a certified, publicly verifiable random number generator. The full process is shown live on camera with an independent witness present. The RNG tool is linked on every draw page before tickets close.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          <h4>What if I win — how do I collect my prize?</h4>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-a">We'll reach you by phone and email within 24 hours of the draw. For cash prizes, we transfer directly to your bank account. For physical prizes, we arrange nationwide delivery directly to your doorstep.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          <h4>Can I buy more than one ticket?</h4>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-a">Yes! You can buy as many tickets as you like for any draw. More tickets means more chances of winning. Our checkout lets you select 1, 3, 5, or 10 tickets at once.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          <h4>What payment methods are accepted?</h4>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-a">We accept all cards via Paystack, direct bank transfer, and USSD payments. All transactions are processed securely — your card details never touch our servers.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          <h4>What happens if a draw doesn't sell out?</h4>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-a">If the minimum ticket threshold isn't reached by the draw date, all ticket holders receive a full refund within 48 hours. We will never conduct a draw without reaching our minimum. Draw terms are always published in advance.</div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:36px">
+      <a href="#contact" class="btn-ghost">Have more questions? Contact us →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section class="final-cta">
+  <div class="final-cta-bg"></div>
+  <div class="final-cta-content container">
+    <h2>Your next win is one ticket away.</h2>
+    <p>Thousands of Nigerians have already taken their shot. Will you?</p>
+    <a href="#" class="btn-primary" style="font-size:18px; padding: 18px 40px;" onclick="openModal(); return false;">
+      🎟 Start Playing — It's Only ₦500
+    </a>
+    <p class="final-cta-note">No subscription. No hidden fees. Secure payment via Paystack.</p>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" style="background: var(--bg2); padding: 60px 20px;">
+  <div class="container">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;">
+      <div>
+        <span class="section-label">Get In Touch</span>
+        <h2 class="section-title">We're here for you.</h2>
+        <p class="section-sub" style="margin-bottom:32px">Questions, concerns, or just want to say hello — reach out any time. We typically reply within 2 hours during business hours.</p>
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div style="display:flex; align-items:center; gap:12px; color: var(--text-muted);">
+            <span style="font-size:20px">📧</span>
+            <div>
+              <div style="font-size:12px; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:2px">Email</div>
+              <a href="mailto:support@winitgames.com" style="color: var(--text); font-weight:500;">support@winitgames.com</a>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:12px; color: var(--text-muted);">
+            <span style="font-size:20px">💬</span>
+            <div>
+              <div style="font-size:12px; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:2px">WhatsApp</div>
+              <a href="#" style="color: var(--text); font-weight:500;">+234 XXX XXX XXXX</a>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:12px; color: var(--text-muted);">
+            <span style="font-size:20px">📸</span>
+            <div>
+              <div style="font-size:12px; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:2px">Instagram</div>
+              <a href="#" style="color: var(--text); font-weight:500;">@winitgames</a>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:12px; color: var(--text-muted);">
+            <span style="font-size:20px">🕐</span>
+            <div>
+              <div style="font-size:12px; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:2px">Business Hours</div>
+              <span style="color: var(--text); font-weight:500;">Mon – Sat, 8am – 8pm WAT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px;">
+        <h3 style="font-size:20px; font-weight:700; margin-bottom:20px;">Send us a message</h3>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="Adaeze Okonkwo">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="adaeze@email.com">
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" placeholder="Question about my ticket">
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <input type="text" placeholder="Type your message here..." style="padding: 40px 16px 16px;">
+        </div>
+        <button class="btn-primary" style="width:100%; justify-content:center; border-radius:12px; margin-top:4px;" onclick="alert('Message sent! We\'ll reply within 2 hours.')">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-mark">W</div>
+          <div class="logo-text">Winit<span>Games</span></div>
+        </div>
+        <p>Nigeria's most transparent and trusted online raffle platform. Real prizes. Live draws. Real winners. Every week.</p>
+        <div class="footer-socials">
+          <div class="social-btn">📘</div>
+          <div class="social-btn">📸</div>
+          <div class="social-btn">🎵</div>
+          <div class="social-btn">▶️</div>
+          <div class="social-btn">🐦</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Platform</h5>
+        <a href="#prizes">Active Draws</a>
+        <a href="#winners">Winners</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="#">About Us</a>
+        <a href="#contact">Contact</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+      </div>
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <a href="#">Terms & Conditions</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Draw Rules</a>
+        <a href="#">Responsible Play</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 WinitGames Ltd. All rights reserved. CAC Reg. No. XXXXXXX</p>
+      <div class="footer-badges">
+        <div class="badge"><svg width="12" height="12" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>CAC Registered</div>
+        <div class="badge"><svg width="12" height="12" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>SSL Secured</div>
+        <div class="badge"><svg width="12" height="12" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Paystack Verified</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== STICKY MOBILE CTA ===== -->
+<div class="sticky-mobile-cta">
+  <a href="#" onclick="openModal(); return false;">🎟 Play Now — From ₦500</a>
+</div>
+
+<!-- ===== TICKET MODAL ===== -->
+<div class="modal-overlay" id="ticketModal" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h3>🎟 Get Your Tickets</h3>
+    <p>You're one step away from your next win. Fill in your details and pay securely.</p>
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" placeholder="Your full name" id="modal-name">
+    </div>
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input type="tel" placeholder="+234 XXX XXX XXXX" id="modal-phone">
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" placeholder="your@email.com" id="modal-email">
+    </div>
+    <div class="form-group">
+      <label>Choose a Draw</label>
+      <select id="modal-draw">
+        <option>₦1,000,000 Cash — ₦1,000/ticket</option>
+        <option>iPhone 16 Pro Max — ₦500/ticket</option>
+        <option>Toyota Camry 2024 — ₦2,000/ticket</option>
+        <option>MacBook Pro M4 — ₦1,500/ticket</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Number of Tickets</label>
+      <div class="qty-selector" id="qtySelector">
+        <button class="qty-btn active" onclick="selectQty(this, 1)">1</button>
+        <button class="qty-btn" onclick="selectQty(this, 3)">3 <small style="display:block;font-size:10px;font-weight:400;">Save 5%</small></button>
+        <button class="qty-btn" onclick="selectQty(this, 5)">5 <small style="display:block;font-size:10px;font-weight:400;">Save 10%</small></button>
+        <button class="qty-btn" onclick="selectQty(this, 10)">10 <small style="display:block;font-size:10px;font-weight:400;">Best Value</small></button>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="handlePurchase()">Pay Securely via Paystack →</button>
+    <div class="modal-trust">
+      <span>🔒</span> Your payment is processed by Paystack — not stored on our servers
+    </div>
+  </div>
+</div>
+
+<script>
+  // ===== COUNTDOWN TIMER =====
+  (function() {
+    // Set draw to next Friday 7pm
+    function getNextFriday() {
+      const now = new Date();
+      const day = now.getDay();
+      const daysUntilFriday = (5 - day + 7) % 7 || 7;
+      const next = new Date(now);
+      next.setDate(now.getDate() + daysUntilFriday);
+      next.setHours(19, 0, 0, 0);
+      return next;
+    }
+
+    const target = getNextFriday();
+
+    function update() {
+      const now = new Date();
+      const diff = target - now;
+      if (diff <= 0) return;
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+      document.getElementById('cd-days').textContent = String(days).padStart(2,'0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2,'0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2,'0');
+    }
+    update();
+    setInterval(update, 1000);
+  })();
+
+  // ===== MODAL =====
+  let selectedQty = 1;
+
+  function openModal() {
+    document.getElementById('ticketModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('ticketModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('ticketModal')) closeModal();
+  }
+
+  function selectQty(btn, qty) {
+    selectedQty = qty;
+    document.querySelectorAll('.qty-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function handlePurchase() {
+    const name = document.getElementById('modal-name').value;
+    const phone = document.getElementById('modal-phone').value;
+    const email = document.getElementById('modal-email').value;
+    if (!name || !phone || !email) {
+      alert('Please fill in all your details to continue.');
+      return;
+    }
+    // In production, integrate Paystack inline here
+    alert('🎉 Redirecting to Paystack for secure payment...\n\nIn production, integrate Paystack inline popup here using your public key from your Paystack merchant dashboard.');
+  }
+
+  // ===== FAQ TOGGLE =====
+  function toggleFaq(el) {
+    const isOpen = el.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(f => f.classList.remove('open'));
+    if (!isOpen) el.classList.add('open');
+  }
+
+  // ===== SCROLL ANIMATIONS =====
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // ===== TRUST PULSE (fake social proof) =====
+  const names = ['Emeka','Ngozi','Tunde','Fatima','Chidi','Amaka','Segun','Halima','Bayo','Chisom'];
+  const cities = ['Lagos','Abuja','PH','Kano','Ibadan','Enugu','Benin','Kaduna','Aba','Warri'];
+  const draws = ['the Cash draw','the iPhone 16 draw','the MacBook draw','the Car draw'];
+
+  function showPulse() {
+    const name = names[Math.floor(Math.random() * names.length)];
+    const city = cities[Math.floor(Math.random() * cities.length)];
+    const draw = draws[Math.floor(Math.random() * draws.length)];
+    const qty = Math.floor(Math.random() * 4) + 1;
+
+    const el = document.createElement('div');
+    el.style.cssText = `
+      position:fixed; bottom:90px; left:16px; z-index:50;
+      background: #1E1B30; border:1px solid rgba(255,255,255,0.1);
+      border-radius:12px; padding:12px 16px;
+      display:flex; align-items:center; gap:10px;
+      max-width:280px; font-size:13px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+      animation: slideIn 0.4s ease;
+      color: #F0EEF8;
+    `;
+    el.innerHTML = `<span style="font-size:24px">🎟</span><div><strong style="color:#fff">${name} from ${city}</strong><br>just bought ${qty} ticket${qty>1?'s':''} for ${draw}</div>`;
+
+    const style = document.createElement('style');
+    style.textContent = `@keyframes slideIn { from { transform: translateX(-100px); opacity:0; } to { transform: translateX(0); opacity:1; } }`;
+    document.head.appendChild(style);
+
+    document.body.appendChild(el);
+    setTimeout(() => { el.style.transition='opacity 0.4s'; el.style.opacity='0'; setTimeout(()=>el.remove(), 400); }, 4000);
+  }
+
+  // Show pulse every 12-20 seconds, start after 5s
+  setTimeout(() => {
+    showPulse();
+    setInterval(showPulse, 15000 + Math.random() * 5000);
+  }, 5000);
+</script>
+</body>
+</html>
